@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import { track, TRACK_EVENTS } from "../lib/analytics";
 
 export function ProfilePage() {
   const [displayName, setDisplayName] = useState("Riley Chen");
@@ -9,6 +10,8 @@ export function ProfilePage() {
 
   const save = (event: FormEvent) => {
     event.preventDefault();
+    // Profile changes are stored and the saved note shows.
+    track(TRACK_EVENTS.preferencesSaved, { homeAirport, seatPreference, emailDeals });
     setSaved(true);
   };
 

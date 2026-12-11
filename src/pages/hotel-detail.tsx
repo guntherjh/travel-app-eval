@@ -21,6 +21,20 @@ export function HotelDetailPage() {
     );
   }
 
+  const saveToTrip = () => {
+    // Fire once when the hotel is saved to the trip and the saved note shows.
+    if (!savedToTrip) {
+      track(TRACK_EVENTS.hotelSavedToTrip, {
+        hotelId: hotel.id,
+        hotelName: hotel.name,
+        city: hotel.city,
+        roomId,
+        tripName: "Lisbon long weekend",
+      });
+    }
+    setSavedToTrip(true);
+  };
+
   const bookRoom = () => {
     track(TRACK_EVENTS.hotelBookingStarted, { hotelId: hotel.id, roomId });
     navigate("/checkout");
@@ -62,7 +76,7 @@ export function HotelDetailPage() {
         <button id="book-room-button" onClick={bookRoom}>
           Book this room
         </button>
-        <button id="add-to-trip-button" onClick={() => setSavedToTrip(true)}>
+        <button id="add-to-trip-button" onClick={saveToTrip}>
           Add to trip
         </button>
         {savedToTrip && <span className="trip-saved-note">Saved to “Lisbon long weekend”.</span>}

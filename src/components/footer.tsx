@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import { track, TRACK_EVENTS } from "../lib/analytics";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -6,7 +7,12 @@ export function Footer() {
 
   const subscribe = (event: FormEvent) => {
     event.preventDefault();
-    if (email) setSubscribed(true);
+    if (!email) return;
+    // Fire once when the visitor joins the deals list and the confirmation shows.
+    if (!subscribed) {
+      track(TRACK_EVENTS.newsletterSubscriptionConfirmed, { source: "footer" });
+    }
+    setSubscribed(true);
   };
 
   return (
