@@ -22,4 +22,8 @@ export const TRACK_EVENTS = {
   bookingCompleted: "Booking Completed",
   tripShared: "Trip Shared",
   supportTicketOpened: "Support Ticket Opened",
+  newsletterSubscriptionConfirmed: "Newsletter subscription confirmed",
+  hotelSavedToTrip: "Hotel saved to trip",
+  promoCodeApplied: "Promo code applied",
+  preferencesSaved: "Preferences saved",
 } as const;
