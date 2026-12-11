@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { TRIPS } from "../data";
 import { track, TRACK_EVENTS } from "../lib/analytics";
+import { TripNotes } from "../components/trip-notes";
 
 export function TripsPage() {
   const [tab, setTab] = useState<"upcoming" | "past">("upcoming");
@@ -31,6 +32,8 @@ export function TripsPage() {
           Past
         </button>
       </div>
+
+      <TripNotes />
 
       <ul className="trip-list">
         {trips.map((trip) => (
