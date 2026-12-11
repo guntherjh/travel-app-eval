@@ -10,7 +10,7 @@ export function TripNotes() {
           <li key={index}>{note}</li>
         ))}
       </ul>
-      <button
+      <button data-novus-id="global-add-note"
         data-eval-run="mxjk27r1-b78c"
         className="btn"
         type="button"
@@ -18,7 +18,7 @@ export function TripNotes() {
       >
         Add note
       </button>
-      <button data-eval-run="mxjk27r1-b78c" className="btn" type="reset" onClick={() => setNotes([])}>
+      <button data-novus-id="global-clear-notes" data-eval-run="mxjk27r1-b78c" className="btn" type="reset" onClick={() => setNotes([])}>
         Clear notes
       </button>
     </section>
