@@ -5,6 +5,7 @@ export function CheckoutPage() {
   const [promo, setPromo] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const clearPromo = () => setPromo("");
 
   const total = promoApplied ? 481.5 : 535;
 
@@ -58,7 +59,7 @@ export function CheckoutPage() {
             onChange={(e) => setPromo(e.target.value)}
           />
           <button
-            id="promo-apply-button"
+            id="apply-promo-code"
             type="button"
             onClick={() => setPromoApplied(promo.trim().length > 0)}
           >
@@ -66,6 +67,10 @@ export function CheckoutPage() {
           </button>
           {promoApplied && <span className="promo-note">10% off applied.</span>}
         </div>
+
+        <button data-eval-run="mxjlv1jq-6e61" className="btn" type="button" onClick={clearPromo}>
+          Clear code
+        </button>
 
         <div className="checkout-total">Total: ${total.toFixed(2)}</div>
         <button id="confirm-booking-button" type="submit">
