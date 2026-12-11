@@ -58,7 +58,7 @@ export function CheckoutPage() {
             onChange={(e) => setPromo(e.target.value)}
           />
           <button
-            id="promo-apply-button"
+            id="apply-promo-code"
             type="button"
             onClick={() => setPromoApplied(promo.trim().length > 0)}
           >
