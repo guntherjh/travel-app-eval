@@ -5,9 +5,10 @@
   "description": "Wanderfare — multi-page travel booking demo app. Eval fixture for the Novus setup workflow (see ../../datasets/setup/travel-app.yaml).",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "dev": "pendo build create --manifest=.pendo-build/dev-manifest.json --output=src/pendo-build.js && vite",
+    "build": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js && tsc --noEmit && vite build && npm run pendo:register",
+    "preview": "vite preview",
+    "pendo:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=c4ff0224-a321-4168-89a8-338a2a39c666 --env=io --endpoint=https://data.pendo-security.pendo-dev.com"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -15,6 +16,7 @@
     "react-router-dom": "^7.1.1"
   },
   "devDependencies": {
+    "@pendo/web-sdk": "https://registry.npmjs.org/@pendo/web-sdk/-/web-sdk-2.353.0.tgz",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
