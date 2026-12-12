@@ -15,7 +15,7 @@ export function TripsPage() {
 
   return (
     <div className="page trips-page">
-      <h1>My Trips</h1>
+      <h1>My trips</h1>
       <div className="trip-tabs">
         <button
           id="trips-tab-upcoming"
